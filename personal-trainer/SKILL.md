@@ -49,7 +49,8 @@ Read the reference file relevant to the request — do not load everything every
   [references/prompts.md](references/prompts.md)
 
 Blank fill-in templates live in [assets/](assets/):
-`exercise-library.md`, `lift-log.md`, `programme-template.md`, `nutrition-profile.md`.
+`athlete-profile.md`, `exercise-library.md`, `lift-log.md`, `programme-template.md`,
+`nutrition.md`.
 
 ## Persistent data — READ THIS FIRST, EVERY SESSION
 
@@ -76,9 +77,8 @@ append-only — never delete past entries; they are the source of truth for prog
 
 ## Onboarding (first run, or when `coach-data/` is empty)
 
-1. Create the `coach-data/` folder and copy the four blank templates from
-   [assets/](assets/) into it (`athlete-profile.md` is built from the nutrition
-   profile + training identity fields — see assets).
+1. Create the `coach-data/` folder and copy the five blank templates from
+   [assets/](assets/) into it (save `programme-template.md` as `programme.md`).
 2. Ask the athlete to fill in, or interview them conversationally for, the
    essentials: name, age, sex, height, weight, training experience, goal, weekly
    schedule, equipment access, injuries/limitations, dietary preferences and
