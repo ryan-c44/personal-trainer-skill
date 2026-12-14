@@ -48,9 +48,12 @@ Read the reference file relevant to the request — do not load everything every
 - The ready-made prompt stack the athlete can fire at you → see
   [references/prompts.md](references/prompts.md)
 
-Blank fill-in templates live in [assets/](assets/):
-`athlete-profile.md`, `exercise-library.md`, `lift-log.md`, `programme-template.md`,
-`nutrition.md`.
+- The coach-data file format (JSON fields, units, append rules, validation) → read
+  [references/data-format.md](references/data-format.md)
+
+Blank templates live in [assets/](assets/): `athlete-profile.json`, `lift-log.json`,
+`nutrition.json`, `exercise-library.md`, `programme-template.md`. Filled examples are in
+[examples/](examples/).
 
 ## Persistent data — READ THIS FIRST, EVERY SESSION
 
@@ -59,11 +62,17 @@ persists in a `coach-data/` folder in the current working directory:
 
 | File | Holds |
 |------|-------|
-| `coach-data/athlete-profile.md` | Identity, stats, goals, schedule, equipment, injuries, dietary prefs/restrictions |
+| `coach-data/athlete-profile.json` | Identity, stats, goals, schedule, equipment, injuries, dietary prefs/restrictions |
 | `coach-data/exercise-library.md` | Which exercises are YES / SUB / NO + notes |
-| `coach-data/lift-log.md` | Current working weights + every logged session (append-only) |
+| `coach-data/lift-log.json` | Current working weights + every logged session (append-only) |
 | `coach-data/programme.md` | The active training programme + block/week tracking |
-| `coach-data/nutrition.md` | Calculated targets, macro split, and meal-plan history |
+| `coach-data/nutrition.json` | Calculated targets, macro split, meal-plan history, weight check-ins |
+
+The three `.json` files follow a strict, shared format defined by JSON Schemas in
+[schemas/](schemas/). **Read [references/data-format.md](references/data-format.md)
+before writing any of them**: every key stays present (`null` when unknown), metric
+units are in the key names, dates are `YYYY-MM-DD`. Show the athlete tables, never raw
+JSON.
 
 **On every invocation:**
 1. Check whether `coach-data/` exists and read whatever profile/log files are present.
@@ -72,13 +81,17 @@ persists in a `coach-data/` folder in the current working directory:
    that contradict them. If something needed is missing, ask — do not guess.
 
 **After any session log, target calculation, or programme change, WRITE it back**
-to the relevant file so the next conversation continues seamlessly. The lift log is
+to the relevant file so the next conversation continues seamlessly, in the format in
+[references/data-format.md](references/data-format.md). The lift log is
 append-only — never delete past entries; they are the source of truth for progress.
 
 ## Onboarding (first run, or when `coach-data/` is empty)
 
-1. Create the `coach-data/` folder and copy the five blank templates from
-   [assets/](assets/) into it (save `programme-template.md` as `programme.md`).
+1. Create the `coach-data/` folder and copy the blank templates from
+   [assets/](assets/) into it: `athlete-profile.json`, `exercise-library.md`,
+   `lift-log.json`, `programme.md` (from `programme-template.md`), `nutrition.json`.
+   If old `.md` versions of the profile, lift log or nutrition file exist, migrate them
+   as described in [references/data-format.md](references/data-format.md).
 2. Ask the athlete to fill in, or interview them conversationally for, the
    essentials: name, age, sex, height, weight, training experience, goal, weekly
    schedule, equipment access, injuries/limitations, dietary preferences and

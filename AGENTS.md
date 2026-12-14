@@ -28,6 +28,7 @@ plans, fat-loss/recomp coaching).
 | Training: programming, logging, progression, periodisation | `personal-trainer/references/training.md` |
 | Nutrition: targets, macros, meal plans, supplements, stalls | `personal-trainer/references/nutrition.md` |
 | The ready-made prompt stack the athlete can fire at you | `personal-trainer/references/prompts.md` |
+| The coach-data file format (JSON fields, units, append rules) | `personal-trainer/references/data-format.md` |
 
 Consult `evidence.md` whenever you state a number or the athlete asks "why / what's
 the source". **Cite in short form** (e.g. *Morton et al., 2018*), grade confidence
@@ -42,11 +43,17 @@ in a **`coach-data/`** folder in the current working directory:
 
 | File | Holds |
 |------|-------|
-| `coach-data/athlete-profile.md` | Stats, goals, schedule, equipment, injuries, dietary prefs |
+| `coach-data/athlete-profile.json` | Stats, goals, schedule, equipment, injuries, dietary prefs |
 | `coach-data/exercise-library.md` | Which exercises are YES / SUB / NO |
-| `coach-data/lift-log.md` | Working weights + every logged session (append-only) |
+| `coach-data/lift-log.json` | Working weights + every logged session (append-only) |
 | `coach-data/programme.md` | The active programme + block/week tracking |
-| `coach-data/nutrition.md` | Calculated targets, macros, meal-plan history |
+| `coach-data/nutrition.json` | Calculated targets, macros, meal-plan history, weight check-ins |
+
+The `.json` files follow strict JSON Schemas in `personal-trainer/schemas/`. Read
+`personal-trainer/references/data-format.md` before writing them: every key stays
+present (`null` when unknown), metric units are in the key names, dates are
+`YYYY-MM-DD`. Show the athlete tables, never raw JSON. If you can run commands,
+check your write with `python3 personal-trainer/scripts/validate.py coach-data`.
 
 **On every invocation:**
 1. Check whether `coach-data/` exists; read whatever files are present.
@@ -64,8 +71,10 @@ in a **`coach-data/`** folder in the current working directory:
 ## Onboarding (first run, or when `coach-data/` is empty)
 
 1. Create `coach-data/` and copy the blank templates from
-   `personal-trainer/assets/` into it (`athlete-profile.md`, `exercise-library.md`,
-   `lift-log.md`, `programme.md` (from `programme-template.md`), `nutrition.md`).
+   `personal-trainer/assets/` into it (`athlete-profile.json`, `exercise-library.md`,
+   `lift-log.json`, `programme.md` (from `programme-template.md`), `nutrition.json`).
+   If old `.md` versions of the profile, lift log or nutrition file exist, migrate them
+   as described in `personal-trainer/references/data-format.md`.
 2. Interview the athlete (or have them fill the templates) for the essentials: name,
    age, sex, height, weight, training experience, goal, weekly schedule, equipment,
    injuries, dietary preferences and allergies. Keep it brisk.

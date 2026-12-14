@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ryan-c44/personal-trainer-skill/personal-trainer/schemas/athlete-profile.schema.json",
+  "title": "Athlete profile",
+  "description": "Who the athlete is: stats, goals, training context, diet, lifestyle, health and mindset. Every key is required; use null for anything not yet known.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_on", "identity", "goals", "training", "diet", "lifestyle", "current_diet", "health", "mindset"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+    "updated_on": { "$ref": "#/$defs/date_or_null" },
+
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "age", "sex", "height_cm", "weight_kg", "goal_weight_kg", "body_fat_pct", "time_at_current_weight"],
+      "properties": {
+        "name": { "type": ["string", "null"], "description": "What the athlete likes to be called." },
+        "age": { "type": ["integer", "null"], "minimum": 13, "maximum": 100 },
+        "sex": { "enum": ["male", "female", null], "description": "Used for the Mifflin-St Jeor BMR equation." },
+        "height_cm": { "type": ["number", "null"], "minimum": 100, "maximum": 250 },
+        "weight_kg": { "type": ["number", "null"], "minimum": 30, "maximum": 300, "description": "Latest known bodyweight. Check-ins in nutrition.json are the history." },
+        "goal_weight_kg": { "type": ["number", "null"], "minimum": 30, "maximum": 300 },
+        "body_fat_pct": { "type": ["number", "null"], "minimum": 2, "maximum": 70 },
+        "time_at_current_weight": { "type": ["string", "null"], "description": "Free text, e.g. \"about 2 years\"." }
+      }
+    },
+
+    "goals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["training_goal", "nutrition_goal", "deadline", "urgency", "history"],
+      "properties": {
+        "training_goal": { "enum": ["hypertrophy", "strength", "fat_loss", "general_fitness", null] },
+        "nutrition_goal": { "type": ["string", "null"], "description": "e.g. \"lose 6 kg\", \"recomp\"." },
+        "deadline": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["date", "event"],
+          "properties": {
+            "date": { "$ref": "#/$defs/date_or_null" },
+            "event": { "type": ["string", "null"] }
+          }
+        },
+        "urgency": { "enum": ["steady", "fast", null], "description": "steady = slow and steady; fast = as fast as sensibly possible." },
+        "history": { "type": ["string", "null"], "description": "What they have tried before and what worked or didn't." }
+      }
+    },
+
+    "training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experience", "days_per_week", "equipment", "equipment_notes", "daily_activity", "cardio", "injuries"],
+      "properties": {
+        "experience": { "enum": ["beginner", "intermediate", "advanced", null] },
+        "days_per_week": { "type": ["integer", "null"], "minimum": 1, "maximum": 7 },
+        "equipment": { "enum": ["commercial_gym", "home_gym", "dumbbells_only", "bodyweight_only", "other", null] },
+        "equipment_notes": { "type": ["string", "null"] },
+        "daily_activity": { "enum": ["desk", "on_feet", "physical_labour", null] },
+        "cardio": { "type": ["string", "null"], "description": "What and how often, e.g. \"2 x 30 min incline walk\"." },
+        "injuries": {
+          "type": "array",
+          "description": "Empty array means no injuries or limitations.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["area", "description"],
+            "properties": {
+              "area": { "type": "string", "description": "e.g. \"left shoulder\", \"lower back\"." },
+              "description": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+
+    "diet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diet_type", "allergies", "dislikes", "favourites", "meals_per_day", "snacking", "alcohol", "water_l_per_day", "supplements"],
+      "properties": {
+        "diet_type": { "enum": ["omnivore", "vegetarian", "vegan", "pescatarian", "halal", "kosher", "other", null] },
+        "allergies": { "$ref": "#/$defs/string_list", "description": "Never suggest these. Empty array means none." },
+        "dislikes": { "$ref": "#/$defs/string_list", "description": "Never suggest these either." },
+        "favourites": { "$ref": "#/$defs/string_list" },
+        "meals_per_day": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+        "snacking": { "type": ["string", "null"] },
+        "alcohol": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["frequency", "units_per_week"],
+          "properties": {
+            "frequency": { "enum": ["never", "occasionally", "weekly", "most_days", null] },
+            "units_per_week": { "type": ["number", "null"], "minimum": 0 }
+          }
+        },
+        "water_l_per_day": { "type": ["number", "null"], "minimum": 0 },
+        "supplements": { "$ref": "#/$defs/string_list" }
+      }
+    },
+
+    "lifestyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cooking_confidence", "weekday_cook_time", "meal_prep", "eating_out", "irregular_schedule", "travels_frequently"],
+      "properties": {
+        "cooking_confidence": { "enum": ["beginner", "comfortable", "enjoys_cooking", null] },
+        "weekday_cook_time": { "enum": ["under_15_min", "15_to_30_min", "no_limit", null] },
+        "meal_prep": { "enum": ["batch", "fresh", "mixed", null] },
+        "eating_out": { "type": ["string", "null"], "description": "Frequency and type of meals out or takeaways." },
+        "irregular_schedule": { "type": ["boolean", "null"], "description": "Shift work or an irregular schedule." },
+        "travels_frequently": { "type": ["boolean", "null"] }
+      }
+    },
+
+    "current_diet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["morning", "midday", "afternoon", "evening", "after_dinner", "weekends", "tracking", "approx_kcal", "consistency", "sabotaging_habit"],
+      "properties": {
+        "morning": { "type": ["string", "null"] },
+        "midday": { "type": ["string", "null"] },
+        "afternoon": { "type": ["string", "null"] },
+        "evening": { "type": ["string", "null"] },
+        "after_dinner": { "type": ["string", "null"] },
+        "weekends": { "type": ["string", "null"], "description": "How weekends differ, if at all." },
+        "tracking": { "enum": ["yes", "no", "used_to", null], "description": "Do they currently track calories or macros?" },
+        "approx_kcal": { "type": ["integer", "null"], "minimum": 0 },
+        "consistency": { "type": ["string", "null"] },
+        "sabotaging_habit": { "type": ["string", "null"] }
+      }
+    },
+
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conditions", "medications", "sleep_quality", "sleep_hours", "stress", "cycle_based_advice"],
+      "properties": {
+        "conditions": { "$ref": "#/$defs/string_list", "description": "Diagnosed conditions relevant to nutrition or fat loss, e.g. \"PCOS\". Any entry means: adapt, and recommend a GP or registered dietitian." },
+        "medications": { "$ref": "#/$defs/string_list", "description": "Medication affecting appetite, metabolism or weight." },
+        "sleep_quality": { "enum": ["poor", "average", "good", null] },
+        "sleep_hours": { "type": ["number", "null"], "minimum": 0, "maximum": 24 },
+        "stress": { "enum": ["low", "moderate", "high", null] },
+        "cycle_based_advice": { "type": ["boolean", "null"], "description": "Whether to consider the menstrual cycle in nutrition advice." }
+      }
+    },
+
+    "mindset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tracking_attitude", "plan_style", "social_eating", "success_beyond_scale", "notes"],
+      "properties": {
+        "tracking_attitude": { "enum": ["happy", "willing", "prefer_not", null] },
+        "plan_style": { "enum": ["structured", "flexible", null] },
+        "social_eating": { "enum": ["strict", "flexible", "goes_off_plan", null] },
+        "success_beyond_scale": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"], "description": "Anything else the coach should know." }
+      }
+    }
+  },
+
+  "$defs": {
+    "date_or_null": { "type": ["string", "null"], "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "string_list": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+  }
+}

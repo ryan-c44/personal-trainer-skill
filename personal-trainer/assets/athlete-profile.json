@@ -1,0 +1,80 @@
+{
+  "$schema": "../personal-trainer/schemas/athlete-profile.schema.json",
+  "schema_version": "1.0",
+  "updated_on": null,
+  "identity": {
+    "name": null,
+    "age": null,
+    "sex": null,
+    "height_cm": null,
+    "weight_kg": null,
+    "goal_weight_kg": null,
+    "body_fat_pct": null,
+    "time_at_current_weight": null
+  },
+  "goals": {
+    "training_goal": null,
+    "nutrition_goal": null,
+    "deadline": null,
+    "urgency": null,
+    "history": null
+  },
+  "training": {
+    "experience": null,
+    "days_per_week": null,
+    "equipment": null,
+    "equipment_notes": null,
+    "daily_activity": null,
+    "cardio": null,
+    "injuries": []
+  },
+  "diet": {
+    "diet_type": null,
+    "allergies": [],
+    "dislikes": [],
+    "favourites": [],
+    "meals_per_day": null,
+    "snacking": null,
+    "alcohol": {
+      "frequency": null,
+      "units_per_week": null
+    },
+    "water_l_per_day": null,
+    "supplements": []
+  },
+  "lifestyle": {
+    "cooking_confidence": null,
+    "weekday_cook_time": null,
+    "meal_prep": null,
+    "eating_out": null,
+    "irregular_schedule": null,
+    "travels_frequently": null
+  },
+  "current_diet": {
+    "morning": null,
+    "midday": null,
+    "afternoon": null,
+    "evening": null,
+    "after_dinner": null,
+    "weekends": null,
+    "tracking": null,
+    "approx_kcal": null,
+    "consistency": null,
+    "sabotaging_habit": null
+  },
+  "health": {
+    "conditions": [],
+    "medications": [],
+    "sleep_quality": null,
+    "sleep_hours": null,
+    "stress": null,
+    "cycle_based_advice": null
+  },
+  "mindset": {
+    "tracking_attitude": null,
+    "plan_style": null,
+    "social_eating": null,
+    "success_beyond_scale": null,
+    "notes": null
+  }
+}

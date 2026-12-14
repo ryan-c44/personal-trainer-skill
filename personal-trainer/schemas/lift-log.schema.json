@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ryan-c44/personal-trainer-skill/personal-trainer/schemas/lift-log.schema.json",
+  "title": "Lift log",
+  "description": "Current working weights plus every logged session. Sessions are append-only and kept in date order: never edit or delete a past session.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "athlete", "start_date", "working_weights", "sessions"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+    "athlete": { "type": ["string", "null"] },
+    "start_date": { "$ref": "#/$defs/date_or_null" },
+
+    "working_weights": {
+      "type": "array",
+      "description": "Weights actually lifted in sessions, NOT one-rep maxes. One entry per exercise.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["exercise", "category", "weight_kg", "updated_on", "calibration"],
+        "properties": {
+          "exercise": { "type": "string", "minLength": 1, "description": "Use the exact name from exercise-library.md." },
+          "category": { "$ref": "#/$defs/category" },
+          "weight_kg": { "type": ["number", "null"], "minimum": 0, "description": "null = bodyweight only, or not yet established." },
+          "updated_on": { "$ref": "#/$defs/date_or_null" },
+          "calibration": { "type": "boolean", "description": "true while the weight is an estimate waiting to be confirmed by a logged session." }
+        }
+      }
+    },
+
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "name", "week", "block", "deload", "exercises", "notes"],
+        "properties": {
+          "date": { "$ref": "#/$defs/date" },
+          "name": { "type": "string", "minLength": 1, "description": "Session name, e.g. \"Upper A\"." },
+          "week": { "type": ["integer", "null"], "minimum": 1, "description": "Week of the programme, from programme.md." },
+          "block": { "type": ["integer", "null"], "minimum": 1, "description": "Block of the programme, from programme.md." },
+          "deload": { "type": "boolean" },
+          "bodyweight_kg": { "type": ["number", "null"], "minimum": 30, "maximum": 300 },
+          "exercises": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["exercise", "sets", "reps", "weight_kg", "rpe", "notes"],
+              "properties": {
+                "exercise": { "type": "string", "minLength": 1 },
+                "sets": { "type": "integer", "minimum": 1 },
+                "reps": {
+                  "description": "One integer when every set had the same reps; otherwise one integer per set, so the array's length equals sets.",
+                  "oneOf": [
+                    { "type": "integer", "minimum": 0 },
+                    { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 1 }
+                  ]
+                },
+                "weight_kg": { "type": ["number", "null"], "minimum": 0, "description": "Load per set. null = bodyweight only." },
+                "rpe": { "type": ["number", "null"], "minimum": 1, "maximum": 10, "multipleOf": 0.5, "description": "RPE of the hardest set." },
+                "notes": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "notes": { "type": ["string", "null"], "description": "Energy, sleep, how it felt, anything notable." }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "date": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "date_or_null": { "type": ["string", "null"], "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "category": {
+      "enum": ["upper_compound", "lower_compound", "accessory"],
+      "description": "Sets the progression step: +2.5 kg upper compounds, +5 kg lower compounds, reps before weight on accessories."
+    }
+  }
+}

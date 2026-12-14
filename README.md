@@ -34,13 +34,21 @@ literature — the Coach is a *scientific lifter and nutritionist*, not bro-scie
     │   ├── evidence.md             ← scientific evidence base + citations + confidence grading
     │   ├── training.md             ← programming, logging, progression, periodisation
     │   ├── nutrition.md            ← TDEE/macros, meal planning, supplements, stalls
-    │   └── prompts.md              ← ready-made prompt stack
-    └── assets/                     ← blank fill-in templates (copied into coach-data/)
-        ├── athlete-profile.md
-        ├── exercise-library.md
-        ├── lift-log.md
-        ├── programme-template.md
-        └── nutrition.md
+    │   ├── prompts.md              ← ready-made prompt stack
+    │   └── data-format.md          ← the shared coach-data JSON format
+    ├── schemas/                    ← JSON Schemas for the coach-data JSON files
+    │   ├── athlete-profile.schema.json
+    │   ├── lift-log.schema.json
+    │   └── nutrition.schema.json
+    ├── assets/                     ← blank templates (copied into coach-data/)
+    │   ├── athlete-profile.json
+    │   ├── exercise-library.md
+    │   ├── lift-log.json
+    │   ├── programme-template.md
+    │   └── nutrition.json
+    ├── examples/                   ← filled-in example coach-data files
+    └── scripts/
+        └── validate.py             ← checks coach-data/ against the schemas
 ```
 
 ### How it's designed
@@ -64,16 +72,33 @@ a `coach-data/` folder in the working directory and reads:
 
 | File | Holds |
 |------|-------|
-| `coach-data/athlete-profile.md` | Stats, goals, schedule, equipment, injuries, dietary prefs |
+| `coach-data/athlete-profile.json` | Stats, goals, schedule, equipment, injuries, dietary prefs |
 | `coach-data/exercise-library.md` | Which exercises are YES / SUB / NO |
-| `coach-data/lift-log.md` | Working weights + every logged session (append-only) |
+| `coach-data/lift-log.json` | Working weights + every logged session (append-only) |
 | `coach-data/programme.md` | The active programme + block/week tracking |
-| `coach-data/nutrition.md` | Calculated targets, macros, meal-plan history |
+| `coach-data/nutrition.json` | Calculated targets, macros, meal-plan history, weight check-ins |
 
 After every session log, target calculation, or programme change it writes the update
 back — so the next conversation picks up where you left off. The lift log is
 **append-only**: old entries are never deleted, because they are the source of truth
 for progress.
+
+### A shared data format
+
+The profile, lift log and nutrition files are **strict JSON**, each defined by a JSON
+Schema in [`personal-trainer/schemas/`](personal-trainer/schemas/). Every agent writes
+the same fields, so your data moves between Claude, Codex, opencode or your own app
+without reformatting. The rules (null for unknown, metric units in the key names, ISO
+dates, append-only lists) are in
+[`personal-trainer/references/data-format.md`](personal-trainer/references/data-format.md).
+Check a `coach-data/` folder with:
+
+```sh
+pip install jsonschema
+python3 personal-trainer/scripts/validate.py coach-data
+```
+
+The coach still shows you tables, never raw JSON.
 
 ---
 
@@ -130,7 +155,7 @@ skill.)
    files so the full logic is available (Projects can't lazy-load).
 3. Upload your filled-in `assets/` templates into the project **Files**.
 4. ⚠️ Projects can't write back to files — after each session, ask for the updated
-   `lift-log.md` block and paste it into your uploaded file yourself.
+   `lift-log.json` and paste it over your uploaded file yourself.
 
 ### Any LLM API / Agent SDK
 
@@ -148,7 +173,7 @@ drive persistence exactly as above.
 3. **You:** "Build me a 4-day programme" → full Day 1 + structure for Days 2–4, saved
    to `programme.md`.
 4. **You:** "Now calculate my fat-loss calories and protein" → shows the Mifflin-St
-   Jeor working, sets targets, saves to `nutrition.md`.
+   Jeor working, sets targets, saves to `nutrition.json`.
 5. **Day to day:** paste your sessions to log them, ask for the next workout, request
    meal plans, swap exercises, run a deload, or troubleshoot a stall.
 
@@ -200,7 +225,9 @@ units, no moralising.
   split. Keep the two in sync since they share a brain.
 - Edit the `references/` files to adjust programming or nutrition rules (progression
   increments, deficit size, periodisation, evidence).
-- Edit the `assets/` templates to change what data the coach collects.
+- To change what data the coach collects, edit the schema in `personal-trainer/schemas/`
+  and its blank template in `assets/` together, then run
+  `python3 personal-trainer/scripts/validate.py personal-trainer/assets personal-trainer/examples`.
 
 ---
 

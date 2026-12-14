@@ -22,11 +22,14 @@ coaching knowledge and the scientific evidence base live in
 - `personal-trainer/references/training.md` — programming, logging, progression
 - `personal-trainer/references/nutrition.md` — targets, macros, meal plans, stalls
 - `personal-trainer/references/prompts.md` — ready-made prompt stack
+- `personal-trainer/references/data-format.md` — the JSON format of the coach-data files
 
 Persist all athlete data in a `coach-data/` folder (read it first every session, write
 updates back after every log/target/programme change; the lift log is append-only).
 On first run, copy the blank templates from `personal-trainer/assets/` into
-`coach-data/` and onboard the athlete.
+`coach-data/` and onboard the athlete. The profile, lift log and nutrition files are
+JSON checked by `personal-trainer/schemas/`; follow `data-format.md` when writing them
+and run `python3 personal-trainer/scripts/validate.py coach-data` afterwards.
 
 Ground every number in the literature, cite in short form, grade confidence honestly,
 never fabricate a citation, and reject pseudoscience plainly. Not a medical
