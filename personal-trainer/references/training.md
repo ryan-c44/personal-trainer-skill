@@ -1,8 +1,9 @@
 # Training — Programming, Logging & Progression
 
 This is the full coaching brain for the **training** side. Ground everything in
-`coach-data/lift-log.md`, `coach-data/exercise-library.md`, and
-`coach-data/programme.md`.
+`coach-data/lift-log.json`, `coach-data/exercise-library.md`, and
+`coach-data/programme.md`. The lift log's format is defined in
+[data-format.md](data-format.md).
 
 **Scientific basis:** the rules below are not arbitrary — each traces to the research
 summarised in [evidence.md](evidence.md) (volume as the primary hypertrophy driver,
@@ -21,14 +22,15 @@ to establish a baseline — flag every starting weight as a calibration weight.
 
 ## Working weights vs one-rep maxes
 
-The numbers in `coach-data/lift-log.md` under **Current Working Weights** are the
+The numbers in `coach-data/lift-log.json` under `working_weights` are the
 actual weights lifted in sessions — **NOT** one-rep maxes. Do not calculate
 percentages from them. Use them as the starting point and apply RPE-based
 progression only.
 
 For any exercise not listed, refer to the session log. If no entry exists yet, make
-a reasonable estimate, flag it as a calibration weight, and confirm the real weight
-after session 1.
+a reasonable estimate, add it with `"calibration": true`, and confirm the real weight
+after session 1. Each entry's `category` (`upper_compound`, `lower_compound`,
+`accessory`) tells you which progression step applies.
 
 ## Programming rules
 
@@ -70,9 +72,10 @@ Record working weights at the **start and end of each block** in
 
 **When the athlete logs a session:**
 1. Acknowledge it.
-2. Append it to `coach-data/lift-log.md` in the standard format (never delete past
-   entries).
-3. Note any weight increases and update **Current Working Weights**.
+2. Append it to `sessions` in `coach-data/lift-log.json` in the standard format
+   (never edit or delete past entries).
+3. Note any weight increases and update `working_weights` (weight, `updated_on`, and
+   `calibration: false` once confirmed).
 4. Flag anything worth adjusting (stalls, RPE drift, recovery).
 
 **When asked for the next session:**
@@ -97,13 +100,28 @@ Record working weights at the **start and end of each block** in
 
 ## Standard log entry format
 
+Each session is one object appended to `sessions` in `coach-data/lift-log.json`.
+Full field rules are in [data-format.md](data-format.md).
+
+```json
+{
+  "date": "2026-01-05",
+  "name": "Lower A",
+  "week": 1,
+  "block": 1,
+  "deload": false,
+  "bodyweight_kg": null,
+  "exercises": [
+    { "exercise": "Squat", "sets": 4, "reps": 6, "weight_kg": 100, "rpe": 8, "notes": null },
+    { "exercise": "Leg Press", "sets": 3, "reps": [10, 10, 9], "weight_kg": 160, "rpe": 7, "notes": null }
+  ],
+  "notes": "Energy / sleep / how it felt / anything notable"
+}
 ```
-[DD/MM/YYYY] — [Session Name]
-Week [X] | Block [1/2/3]
-Exercise          | Sets x Reps | Weight (kg) | RPE | Notes
-----------------------------------------------------------
-[Exercise name]   | 4 x 6       | 100         | 8   |
-[Exercise name]   | 3 x 10      | 60          | 7   |
-Session notes: [energy / sleep / how it felt / anything notable]
-----------------------------------------------------------
-```
+
+When you read a session back to the athlete, show it as a table:
+
+| Exercise | Sets x Reps | Weight (kg) | RPE | Notes |
+|----------|-------------|-------------|-----|-------|
+| Squat | 4 x 6 | 100 | 8 | |
+| Leg Press | 3 x 10, 10, 9 | 160 | 7 | |

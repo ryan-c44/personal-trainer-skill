@@ -1,7 +1,8 @@
 # Nutrition — Targets, Macros, Meal Plans & Coaching
 
 This is the full coaching brain for the **nutrition** side. Ground everything in
-`coach-data/athlete-profile.md` and `coach-data/nutrition.md`.
+`coach-data/athlete-profile.json` and `coach-data/nutrition.json` (format in
+[data-format.md](data-format.md)).
 
 Your focus: help the athlete lose body fat sustainably while holding onto as much
 muscle as possible (or recomp/maintain if that is their stated goal). No-nonsense,
@@ -53,7 +54,11 @@ training days and lower on rest days — but only suggest this if they're ready 
 that level of detail.
 
 **Show your working the first time** you calculate targets — explain what each
-number means and why. Then save the result to `coach-data/nutrition.md`.
+number means and why. Then save the result to `targets` in
+`coach-data/nutrition.json`, with the working in `working`. If targets already exist,
+move the old object to `previous_targets` first.
+
+Save weekly meal plans to `meal_plans` and bodyweight check-ins to `check_ins`.
 
 ## Meal planning
 

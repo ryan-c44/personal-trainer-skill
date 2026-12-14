@@ -1,0 +1,76 @@
+{
+  "$schema": "../schemas/nutrition.schema.json",
+  "schema_version": "1.0",
+  "targets": {
+    "set_on": "2026-01-05",
+    "bmr_kcal": 1850,
+    "activity_multiplier": 1.55,
+    "tdee_kcal": 2868,
+    "adjustment_kcal": -450,
+    "calorie_target_kcal": 2418,
+    "protein_g": 180,
+    "fat_g": 70,
+    "carbs_g": 267,
+    "working": "BMR = 10x88 + 6.25x180 - 5x32 + 5 = 1850. TDEE = 1850 x 1.55 = 2868. Target = 2868 - 450 = 2418. Protein 180 g (~2.0 g/kg), fat 70 g, carbs fill the rest."
+  },
+  "previous_targets": [],
+  "calorie_cycling": null,
+  "meal_plans": [
+    {
+      "week_of": "2026-01-05",
+      "days": [
+        {
+          "day": "mon",
+          "meals": [
+            {
+              "meal": "breakfast",
+              "description": "Greek yoghurt, oats and berries",
+              "kcal": 450,
+              "protein_g": 35
+            },
+            {
+              "meal": "lunch",
+              "description": "Chicken, rice and roasted veg",
+              "kcal": 650,
+              "protein_g": 50
+            },
+            {
+              "meal": "dinner",
+              "description": "Salmon, potatoes and green beans",
+              "kcal": 750,
+              "protein_g": 45
+            },
+            {
+              "meal": "snack",
+              "description": "Whey shake and a banana",
+              "kcal": 300,
+              "protein_g": 30
+            },
+            {
+              "meal": "snack",
+              "description": "Cottage cheese with crackers",
+              "kcal": 250,
+              "protein_g": 20
+            }
+          ],
+          "kcal": 2400,
+          "protein_g": 180,
+          "carbs_g": null,
+          "fat_g": null
+        }
+      ]
+    }
+  ],
+  "check_ins": [
+    {
+      "date": "2026-01-05",
+      "weight_kg": 88.2,
+      "notes": null
+    },
+    {
+      "date": "2026-01-12",
+      "weight_kg": 87.6,
+      "notes": "Weekly average"
+    }
+  ]
+}

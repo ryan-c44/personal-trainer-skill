@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ryan-c44/personal-trainer-skill/personal-trainer/schemas/nutrition.schema.json",
+  "title": "Nutrition",
+  "description": "Current calorie and macro targets, the targets they replaced, optional calorie cycling, meal-plan history and weight check-ins.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "targets", "previous_targets", "calorie_cycling", "meal_plans", "check_ins"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+
+    "targets": {
+      "description": "The targets in force now. null until first calculated.",
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/targets" }]
+    },
+    "previous_targets": {
+      "type": "array",
+      "description": "Targets that were replaced, oldest first. Move the old targets here before writing new ones.",
+      "items": { "$ref": "#/$defs/targets" }
+    },
+
+    "calorie_cycling": {
+      "description": "Optional training-day / rest-day split. null when not used.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["training_day", "rest_day"],
+          "properties": {
+            "training_day": { "$ref": "#/$defs/day_target" },
+            "rest_day": { "$ref": "#/$defs/day_target" }
+          }
+        }
+      ]
+    },
+
+    "meal_plans": {
+      "type": "array",
+      "description": "Weekly plans, oldest first, kept so meals can be reused and varied.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["week_of", "days"],
+        "properties": {
+          "week_of": { "$ref": "#/$defs/date", "description": "The Monday of the planned week." },
+          "days": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 7,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["day", "meals", "kcal", "protein_g", "carbs_g", "fat_g"],
+              "properties": {
+                "day": { "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] },
+                "meals": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["meal", "description", "kcal", "protein_g"],
+                    "properties": {
+                      "meal": { "enum": ["breakfast", "lunch", "dinner", "snack"] },
+                      "description": { "type": "string", "minLength": 1 },
+                      "kcal": { "type": "integer", "minimum": 0 },
+                      "protein_g": { "type": "number", "minimum": 0 }
+                    }
+                  }
+                },
+                "kcal": { "type": "integer", "minimum": 0, "description": "Day total." },
+                "protein_g": { "type": "number", "minimum": 0 },
+                "carbs_g": { "type": ["number", "null"], "minimum": 0 },
+                "fat_g": { "type": ["number", "null"], "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "check_ins": {
+      "type": "array",
+      "description": "Bodyweight check-ins, oldest first. Append-only.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "weight_kg", "notes"],
+        "properties": {
+          "date": { "$ref": "#/$defs/date" },
+          "weight_kg": { "type": "number", "minimum": 30, "maximum": 300 },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "date": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["set_on", "bmr_kcal", "activity_multiplier", "tdee_kcal", "adjustment_kcal", "calorie_target_kcal", "protein_g", "fat_g", "carbs_g", "working"],
+      "properties": {
+        "set_on": { "$ref": "#/$defs/date" },
+        "bmr_kcal": { "type": "integer", "minimum": 0, "description": "Mifflin-St Jeor." },
+        "activity_multiplier": { "enum": [1.2, 1.375, 1.55, 1.725] },
+        "tdee_kcal": { "type": "integer", "minimum": 0 },
+        "adjustment_kcal": { "type": "integer", "description": "Change from TDEE: negative for a deficit (usually -300 to -500), 0 for maintenance, positive for a surplus." },
+        "calorie_target_kcal": { "type": "integer", "minimum": 0 },
+        "protein_g": { "type": "integer", "minimum": 0 },
+        "fat_g": { "type": "integer", "minimum": 0 },
+        "carbs_g": { "type": "integer", "minimum": 0 },
+        "working": { "type": ["string", "null"], "description": "The calculation shown to the athlete when the targets were set." }
+      }
+    },
+    "day_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kcal", "carbs_g"],
+      "properties": {
+        "kcal": { "type": "integer", "minimum": 0 },
+        "carbs_g": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

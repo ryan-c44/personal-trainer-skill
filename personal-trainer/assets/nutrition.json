@@ -1,0 +1,9 @@
+{
+  "$schema": "../personal-trainer/schemas/nutrition.schema.json",
+  "schema_version": "1.0",
+  "targets": null,
+  "previous_targets": [],
+  "calorie_cycling": null,
+  "meal_plans": [],
+  "check_ins": []
+}

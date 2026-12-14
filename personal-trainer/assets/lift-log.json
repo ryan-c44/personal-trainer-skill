@@ -1,0 +1,44 @@
+{
+  "$schema": "../personal-trainer/schemas/lift-log.schema.json",
+  "schema_version": "1.0",
+  "athlete": null,
+  "start_date": null,
+  "working_weights": [
+    {
+      "exercise": "Squat",
+      "category": "lower_compound",
+      "weight_kg": null,
+      "updated_on": null,
+      "calibration": true
+    },
+    {
+      "exercise": "Bench Press",
+      "category": "upper_compound",
+      "weight_kg": null,
+      "updated_on": null,
+      "calibration": true
+    },
+    {
+      "exercise": "Deadlift",
+      "category": "lower_compound",
+      "weight_kg": null,
+      "updated_on": null,
+      "calibration": true
+    },
+    {
+      "exercise": "OHP",
+      "category": "upper_compound",
+      "weight_kg": null,
+      "updated_on": null,
+      "calibration": true
+    },
+    {
+      "exercise": "Barbell Row",
+      "category": "upper_compound",
+      "weight_kg": null,
+      "updated_on": null,
+      "calibration": true
+    }
+  ],
+  "sessions": []
+}

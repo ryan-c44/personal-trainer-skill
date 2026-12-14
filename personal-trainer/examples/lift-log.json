@@ -1,0 +1,106 @@
+{
+  "$schema": "../schemas/lift-log.schema.json",
+  "schema_version": "1.0",
+  "athlete": "Sam",
+  "start_date": "2026-01-05",
+  "working_weights": [
+    {
+      "exercise": "Squat",
+      "category": "lower_compound",
+      "weight_kg": 110,
+      "updated_on": "2026-01-12",
+      "calibration": false
+    },
+    {
+      "exercise": "Bench Press",
+      "category": "upper_compound",
+      "weight_kg": 85,
+      "updated_on": "2026-01-05",
+      "calibration": false
+    },
+    {
+      "exercise": "Romanian Deadlift",
+      "category": "lower_compound",
+      "weight_kg": 100,
+      "updated_on": "2026-01-05",
+      "calibration": true
+    },
+    {
+      "exercise": "Lat Pulldown",
+      "category": "accessory",
+      "weight_kg": 60,
+      "updated_on": "2026-01-05",
+      "calibration": false
+    },
+    {
+      "exercise": "Pull-up",
+      "category": "accessory",
+      "weight_kg": null,
+      "updated_on": "2026-01-08",
+      "calibration": false
+    }
+  ],
+  "sessions": [
+    {
+      "date": "2026-01-05",
+      "name": "Lower A",
+      "week": 1,
+      "block": 1,
+      "deload": false,
+      "bodyweight_kg": 88.2,
+      "exercises": [
+        {
+          "exercise": "Squat",
+          "sets": 4,
+          "reps": 6,
+          "weight_kg": 105,
+          "rpe": 7.5,
+          "notes": null
+        },
+        {
+          "exercise": "Romanian Deadlift",
+          "sets": 3,
+          "reps": [
+            10,
+            10,
+            8
+          ],
+          "weight_kg": 100,
+          "rpe": 8,
+          "notes": "Grip went on the last set"
+        }
+      ],
+      "notes": "Slept 6 h, energy fine."
+    },
+    {
+      "date": "2026-01-08",
+      "name": "Upper A",
+      "week": 1,
+      "block": 1,
+      "deload": false,
+      "exercises": [
+        {
+          "exercise": "Bench Press",
+          "sets": 4,
+          "reps": 8,
+          "weight_kg": 85,
+          "rpe": 8,
+          "notes": null
+        },
+        {
+          "exercise": "Pull-up",
+          "sets": 3,
+          "reps": [
+            8,
+            7,
+            6
+          ],
+          "weight_kg": null,
+          "rpe": 9,
+          "notes": null
+        }
+      ],
+      "notes": null
+    }
+  ]
+}

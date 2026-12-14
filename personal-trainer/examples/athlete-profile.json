@@ -1,0 +1,98 @@
+{
+  "$schema": "../schemas/athlete-profile.schema.json",
+  "schema_version": "1.0",
+  "updated_on": "2026-01-05",
+  "identity": {
+    "name": "Sam",
+    "age": 32,
+    "sex": "male",
+    "height_cm": 180,
+    "weight_kg": 88,
+    "goal_weight_kg": 80,
+    "body_fat_pct": null,
+    "time_at_current_weight": "about 2 years"
+  },
+  "goals": {
+    "training_goal": "hypertrophy",
+    "nutrition_goal": "lose 8 kg while keeping strength",
+    "deadline": {
+      "date": "2026-06-01",
+      "event": "summer holiday"
+    },
+    "urgency": "steady",
+    "history": "Keto in 2024: lost 4 kg, regained it when stopped."
+  },
+  "training": {
+    "experience": "intermediate",
+    "days_per_week": 4,
+    "equipment": "commercial_gym",
+    "equipment_notes": null,
+    "daily_activity": "desk",
+    "cardio": "2 x 30 min incline walk",
+    "injuries": [
+      {
+        "area": "left shoulder",
+        "description": "Pain on deep dips; overhead pressing is fine."
+      }
+    ]
+  },
+  "diet": {
+    "diet_type": "omnivore",
+    "allergies": [
+      "peanuts"
+    ],
+    "dislikes": [
+      "mushrooms"
+    ],
+    "favourites": [
+      "rice",
+      "chicken",
+      "Greek yoghurt"
+    ],
+    "meals_per_day": 3,
+    "snacking": "Biscuits mid-afternoon",
+    "alcohol": {
+      "frequency": "weekly",
+      "units_per_week": 8
+    },
+    "water_l_per_day": 2,
+    "supplements": [
+      "creatine"
+    ]
+  },
+  "lifestyle": {
+    "cooking_confidence": "comfortable",
+    "weekday_cook_time": "15_to_30_min",
+    "meal_prep": "batch",
+    "eating_out": "Takeaway once a week",
+    "irregular_schedule": false,
+    "travels_frequently": false
+  },
+  "current_diet": {
+    "morning": "Coffee, no breakfast",
+    "midday": "Meal deal",
+    "afternoon": null,
+    "evening": "Pasta or curry",
+    "after_dinner": null,
+    "weekends": null,
+    "tracking": "used_to",
+    "approx_kcal": 2600,
+    "consistency": null,
+    "sabotaging_habit": "Late-night snacking"
+  },
+  "health": {
+    "conditions": [],
+    "medications": [],
+    "sleep_quality": "average",
+    "sleep_hours": 6.5,
+    "stress": "moderate",
+    "cycle_based_advice": null
+  },
+  "mindset": {
+    "tracking_attitude": "willing",
+    "plan_style": "structured",
+    "social_eating": "flexible",
+    "success_beyond_scale": "Shirts fit better; first 100 kg bench.",
+    "notes": null
+  }
+}
